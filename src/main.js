@@ -1,15 +1,25 @@
+import Display from './browser/display.js';
+import parseLevel from './model/level-parser.js';
+import State from './model/state.js';
+import { levelPlans } from './levels.js';
+
 const root = document.querySelector('.root');
 
-// Game mount
+// Initialize game model.
+const plan = levelPlans[2];
+const level = parseLevel(plan, 'Level 3');
+const state = State.start(level);
+
+// Create accessible game wrapper.
 const game = document.createElement('div');
 game.id = 'game';
 game.setAttribute('aria-label', 'Platform Game');
 game.tabIndex = 0;
 
-const status = document.createElement('p');
-status.textContent = 'Game initialization pending.';
+// Initialize display.
+const display = new Display(game);
+display.initializeWorld(state.level);
+display.render(state);
 
-game.appendChild(status);
-
-// Replace static fallback after successful initialization
+// Replace fallback after successful initialization.
 root.replaceChildren(game);
