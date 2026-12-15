@@ -24,7 +24,7 @@ Project planning and technical documentation are available in the docs/ director
 
 ### Prerequisites
 
-- Node.js and npm installed (npm comes with Node by default).
+- Node.js and npm
 - Git
 
 ### Installation

@@ -1,8 +1,15 @@
 // TODO: Add JSDoc support
 // TODO: Finish render method
 
+/**
+ * Manages the DOM representation of the game world,
+ * including its viewport, terrain, and actors.
+ */
 export default class Display {
-	// Initialize the viewport
+	/**
+	 * Creates and mounts the game viewport.
+	 * @param {HTMLElement} container - The DOM node which the viewport should be appended to
+	 */
 	constructor(container) {
 		this.viewport = document.createElement('div');
 		this.viewport.className = 'viewport';
@@ -11,7 +18,11 @@ export default class Display {
 		container.replaceChildren(this.viewport);
 	}
 
-	// Initialize the world upon each new attempt or level change
+	/**
+	 * Initializes the world for a new level or attempt,
+	 * replacing any previously rendered world.
+	 * @param {Object} level - A validated level representation.
+	 */
 	initializeWorld(level) {
 		const width = `${level.width * this.tileSize}px`;
 		const height = `${level.height * this.tileSize}px`;
@@ -33,7 +44,6 @@ export default class Display {
 		this.staticWorldLayer.className = 'static-world-layer';
 
 		this.staticWorldLayer.style.gridTemplateColumns = `repeat(${level.width}, ${this.tileSize}px)`;
-
 		this.staticWorldLayer.style.gridTemplateRows = `repeat(${level.height}, ${this.tileSize}px)`;
 
 		this.world.appendChild(this.staticWorldLayer);
@@ -46,15 +56,16 @@ export default class Display {
 
 		this.renderBackground(level);
 
-		// Append the world to the viewport
-		// (and replace any older worlds)
+		// Prevent DOM elements from accumulating between attempts.
 		this.viewport.replaceChildren(this.world);
 	}
 
+	/**
+	 * Populates the static world layer with terrain tiles.
+	 * Assumes the static world layer has been initialized.
+	 * @param {Object} level - A validated level representation.
+	 */
 	renderBackground(level) {
-		this.staticWorldLayer.style.gridTemplateColumns = `repeat(${level.width}, ${this.tileSize}px)`;
-		this.staticWorldLayer.style.gridTemplateRows = `repeat(${level.height}, ${this.tileSize}px)`;
-
 		// Static terrain mapping
 		const tileClasses = {
 			'.': 'empty',
@@ -72,7 +83,11 @@ export default class Display {
 		}
 	}
 
-	// Render the world within the viewport for one given state snapshot.
+	/**
+	 * Updates the actor layer and visual status to reflect
+	 * the provided state snapshot without modifying it.
+	 * @param {State} state - The current simulation state.
+	 */
 	render(state) {
 		const { level, player, coins, lava, status } = state;
 		/*
