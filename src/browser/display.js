@@ -1,5 +1,4 @@
-// TODO: Add JSDoc support
-// TODO: Finish render method
+// TODO: Initialize actors positions in render()
 
 /**
  * Manages the DOM representation of the game world,
@@ -86,7 +85,7 @@ export default class Display {
 	/**
 	 * Updates the actor layer and visual status to reflect
 	 * the provided state snapshot without modifying it.
-	 * @param {State} state - The current simulation state.
+	 * @param {import('../model/state.js').default} state
 	 */
 	render(state) {
 		const { level, player, coins, lava, status } = state;
@@ -99,11 +98,17 @@ export default class Display {
 		- lava
 		- status
 
-		Step 1: parse the state into a DOM representation in the static world layer
-		Step 2: parse all 3 actor types into a DOM representation in the actor world layer
-		Step 3: implement status checks for the 3 possible statuses; playing, won, and lost.
+		Step 1: parse all 3 actor types into a DOM representation in the actor world layer
+		Step 2: implement status checks for the 3 possible statuses; playing, won, and lost.
 
 		*/
+
+		const actors = [player, ...coins, ...lava];
+
+		for (const actor of actors) {
+			// Render each actor at pos * this.tileSize
+			// (position absolute)
+		}
 	}
 
 	// Clear the viewport

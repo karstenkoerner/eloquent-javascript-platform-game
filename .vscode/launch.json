@@ -1,0 +1,13 @@
+{
+	// Live server to launch debug server
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "chrome",
+			"request": "launch",
+			"name": "Launch Chrome against localhost",
+			"url": "http://localhost:5500",
+			"webRoot": "${workspaceFolder}"
+		}
+	]
+}
