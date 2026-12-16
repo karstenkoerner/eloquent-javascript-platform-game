@@ -16,10 +16,10 @@ game.id = 'game';
 game.setAttribute('aria-label', 'Platform Game');
 game.tabIndex = 0;
 
+// Replace fallback after successful initialization.
+root.replaceChildren(game);
+
 // Initialize display.
 const display = new Display(game);
 display.initializeWorld(state.level);
 display.render(state);
-
-// Replace fallback after successful initialization.
-root.replaceChildren(game);

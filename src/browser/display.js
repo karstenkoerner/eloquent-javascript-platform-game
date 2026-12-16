@@ -1,4 +1,4 @@
-// TODO: Initialize actors positions in render()
+// TODO: Fix status text (change from alert to actual document render)
 
 /**
  * Manages the DOM representation of the game world,
@@ -62,6 +62,7 @@ export default class Display {
 	/**
 	 * Populates the static world layer with terrain tiles.
 	 * Assumes the static world layer has been initialized.
+	 * (Internal helper method for initializeWorld())
 	 * @param {Object} level - A validated level representation.
 	 */
 	renderBackground(level) {
@@ -89,28 +90,50 @@ export default class Display {
 	 */
 	render(state) {
 		const { level, player, coins, lava, status } = state;
-		/*
-
-		State contains:
-		- level
-		- player
-		- coins
-		- lava
-		- status
-
-		Step 1: parse all 3 actor types into a DOM representation in the actor world layer
-		Step 2: implement status checks for the 3 possible statuses; playing, won, and lost.
-
-		*/
-
 		const actors = [player, ...coins, ...lava];
+		const tileClasses = {
+			player: 'player',
+			coin: 'coin',
+			'horizontal lava': 'horizontal-lava',
+			'vertical lava': 'vertical-lava',
+			'dripping lava': 'dripping-lava',
+		};
 
+		this.actorWorldLayer.replaceChildren();
+
+		// Render each actor positioned absolutely in the viewports
 		for (const actor of actors) {
-			// Render each actor at pos * this.tileSize
-			// (position absolute)
+			const tile = document.createElement('div');
+			tile.className = `actor ${tileClasses[actor.type]}`;
+			tile.style.position = 'absolute';
+			tile.style.inset = `${actor.y * this.tileSize}px auto auto ${actor.x * this.tileSize}px`;
+			tile.style.width = `${actor.width * this.tileSize}px`;
+			tile.style.height = `${actor.height * this.tileSize}px`;
+
+			this.actorWorldLayer.appendChild(tile);
 		}
+
+		if (status !== this.previousStatus) {
+			if (status === 'playing') {
+				this.viewport.style.background = '#34a6fb';
+			}
+
+			if (status === 'won') {
+				this.viewport.style.background = '#26ff005a';
+				alert('You won!');
+			}
+
+			if (status === 'lost') {
+				this.viewport.style.background = '#ff000053';
+				alert('You lost!');
+			}
+		}
+
+		this.previousStatus = status;
 	}
 
 	// Clear the viewport
-	clear() {}
+	clear() {
+		this.viewport.replaceChildren();
+	}
 }

@@ -39,3 +39,21 @@
 .static-lava {
 	background: #ff6464;
 }
+
+/* Actor game elements */
+.actor {
+}
+
+.player {
+	background: #404040;
+}
+
+.coin {
+	background: #f1e559;
+}
+
+.horizontal-lava,
+.vertical-lava,
+.dripping-lava {
+	background: #ff6464;
+}
