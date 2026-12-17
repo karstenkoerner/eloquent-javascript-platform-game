@@ -19,7 +19,8 @@ game.tabIndex = 0;
 // Replace fallback after successful initialization.
 root.replaceChildren(game);
 
-// Initialize display.
+// Initialize display
+// (this code will eventually be moved to the simulation model instead of main.js)
 const display = new Display(game);
 display.initializeWorld(state.level);
 display.render(state);

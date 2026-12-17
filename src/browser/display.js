@@ -1,5 +1,3 @@
-// TODO: Fix status text (change from alert to actual document render)
-
 /**
  * Manages the DOM representation of the game world,
  * including its viewport, terrain, and actors.
@@ -114,6 +112,7 @@ export default class Display {
 			this.actorWorldLayer.appendChild(tile);
 		}
 
+		// Render or reset the end-game popup when the game status changes
 		if (status !== this.previousStatus) {
 			if (status === 'playing') {
 				this.viewport.style.background = '#34a6fb';
