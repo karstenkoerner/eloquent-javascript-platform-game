@@ -10,6 +10,7 @@ export default class Display {
 	 * @param {HTMLElement} container - The DOM node which the viewport should be appended to
 	 */
 	constructor(container) {
+		this.container = container;
 		this.viewport = document.createElement('div');
 		this.viewport.className = 'viewport';
 		this.tileSize = 20;
@@ -116,16 +117,40 @@ export default class Display {
 		if (status !== this.previousStatus) {
 			if (status === 'playing') {
 				this.viewport.style.background = '#34a6fb';
+
+				this.overlay?.remove();
 			}
 
 			if (status === 'won') {
 				this.viewport.style.background = '#26ff005a';
-				alert('You won!');
+
+				this.overlay = document.createElement('div');
+				this.overlay.className = 'overlay';
+
+				this.viewport.appendChild(this.overlay);
+
+				this.endGamePopup = document.createElement('div');
+				this.endGamePopup.className = 'end-game-popup won';
+				this.endGamePopup.style.position = 'absolute';
+				this.endGamePopup.textContent = 'You won!';
+
+				this.overlay.appendChild(this.endGamePopup);
 			}
 
 			if (status === 'lost') {
 				this.viewport.style.background = '#ff000053';
-				alert('You lost!');
+
+				this.overlay = document.createElement('div');
+				this.overlay.className = 'overlay';
+
+				this.viewport.appendChild(this.overlay);
+
+				this.endGamePopup = document.createElement('div');
+				this.endGamePopup.className = 'end-game-popup lost';
+				this.endGamePopup.style.position = 'absolute';
+				this.endGamePopup.textContent = 'You lost!';
+
+				this.overlay.appendChild(this.endGamePopup);
 			}
 		}
 

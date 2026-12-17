@@ -57,3 +57,38 @@
 .dripping-lava {
 	background: #ff6464;
 }
+
+/* End Game Popup Window */
+.overlay {
+	position: absolute;
+	inset: 0;
+
+	display: grid;
+	place-items: center;
+}
+
+.end-game-popup {
+	width: 250px;
+	height: 150px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	border-radius: 10px;
+	box-shadow: 0 0 70px 16px rgb(66, 66, 66);
+
+	font-family: sans-serif;
+}
+
+.lost {
+	background: rgb(225, 0, 0);
+
+	color: #f7f7f7;
+}
+
+.won {
+	background: rgb(0, 225, 0);
+
+	color: #1b1b1b;
+}
