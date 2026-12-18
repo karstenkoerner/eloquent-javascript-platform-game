@@ -17,7 +17,7 @@ export default class Display {
 	}
 
 	/**
-	 * Initializes the world for a new level or attempt,
+	 * Initializes the world for a new level or attempt
 	 * replacing any previously rendered world.
 	 * @param {Object} level - A validated level representation.
 	 */

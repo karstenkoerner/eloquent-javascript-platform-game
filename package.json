@@ -10,6 +10,7 @@
 		"dev": "http-server . -a 127.0.0.1 -p 8080 -c-1",
 		"test:node": "node tests/cli.js",
 		"test:browser": "playwright test",
+		"test": "npm run test:node && npm run test:browser",
 		"lint": "eslint ."
 	},
 	"repository": {
