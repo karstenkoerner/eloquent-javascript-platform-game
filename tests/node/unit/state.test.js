@@ -1,4 +1,4 @@
-import State from '../../src/model/state.js';
+import State from '../../../src/model/state.js';
 import { assertDeepEqual, assertEqual } from '../assertions.js';
 import {
 	initializationTests,

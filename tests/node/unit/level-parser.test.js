@@ -1,4 +1,4 @@
-import parseLevel from '../../src/model/level-parser.js';
+import parseLevel from '../../../src/model/level-parser.js';
 import { assertDeepEqual, assertThrows } from '../assertions.js';
 import { validLevels, invalidLevels } from '../fixtures/level-parser.fixtures.js';
 
