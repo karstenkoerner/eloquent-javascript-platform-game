@@ -1,3 +1,20 @@
+/* Game Info Container */
+.gameInfo {
+	max-width: 600px;
+}
+
+.level-name {
+	font-family: sans-serif;
+	font-weight: 700;
+}
+
+.controls {
+}
+
+.controls-text {
+	font-family: sans-serif;
+}
+
 .viewport {
 	background: #34a6fb;
 	max-width: 600px;

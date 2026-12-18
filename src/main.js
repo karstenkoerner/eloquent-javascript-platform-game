@@ -22,5 +22,5 @@ root.replaceChildren(game);
 // Initialize display
 // (this code will eventually be moved to the simulation model instead of main.js)
 const display = new Display(game);
-display.initializeWorld(state.level);
+display.initializeWorld(state.level, 'Level 3');
 display.render(state);

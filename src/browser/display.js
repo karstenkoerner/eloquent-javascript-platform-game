@@ -13,17 +13,50 @@ export default class Display {
 		this.viewport.className = 'viewport';
 		this.tileSize = 20;
 
-		container.replaceChildren(this.viewport);
+		// Create game info container
+		this.gameInfo = document.createElement('div');
+		this.gameInfo.className = 'game-info';
+
+		container.replaceChildren(this.gameInfo, this.viewport);
 	}
 
 	/**
 	 * Initializes the world for a new level or attempt
 	 * replacing any previously rendered world.
 	 * @param {Object} level - A validated level representation.
+	 * @param {string} levelName - The name of the current level.
 	 */
-	initializeWorld(level) {
+	initializeWorld(level, levelName) {
 		const width = `${level.width * this.tileSize}px`;
 		const height = `${level.height * this.tileSize}px`;
+
+		this.gameInfo.style.width = width;
+
+		// Current level name label
+		this.levelName = document.createElement('div');
+		this.levelName.className = 'level-name';
+		this.levelName.textContent = `Current Level: ${levelName}`;
+
+		// Game controls instructions
+		this.controls = document.createElement('div');
+		this.controls.className = 'controls';
+
+		this.move = document.createElement('div');
+		this.move.className = 'controls-text';
+		this.move.textContent = `Left Arrow/Right Arrow: Move`;
+		this.controls.appendChild(this.move);
+
+		this.jump = document.createElement('div');
+		this.jump.className = 'controls-text';
+		this.jump.textContent = `Up Arrow: Jump`;
+		this.controls.appendChild(this.jump);
+
+		this.focus = document.createElement('div');
+		this.focus.className = 'controls-text';
+		this.focus.textContent = `Click-focus the game to use the controls`;
+		this.controls.appendChild(this.focus);
+
+		this.gameInfo.replaceChildren(this.levelName, this.controls);
 
 		// Change viewport size according to level width and height.
 		// (max-width and max-height properties are defined in index.css at 450x600).
