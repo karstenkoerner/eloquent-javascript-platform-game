@@ -30,8 +30,6 @@ export default class Display {
 		const width = `${level.width * this.tileSize}px`;
 		const height = `${level.height * this.tileSize}px`;
 
-		this.gameInfo.style.width = width;
-
 		// Current level name label
 		this.levelName = document.createElement('div');
 		this.levelName.className = 'level-name';

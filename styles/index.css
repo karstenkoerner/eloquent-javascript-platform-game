@@ -9,9 +9,12 @@
 }
 
 .controls {
+	margin-bottom: 10px;
 }
 
 .controls-text {
+	margin-top: 10px;
+
 	font-family: sans-serif;
 }
 
@@ -50,7 +53,7 @@
 }
 
 .wall {
-	background: #ffffff;
+	background: #a7a7a7;
 }
 
 .static-lava {
