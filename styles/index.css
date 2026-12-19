@@ -1,0 +1,114 @@
+/* Game Info Container */
+.gameInfo {
+	max-width: 600px;
+}
+
+.level-name {
+	font-family: sans-serif;
+	font-weight: 700;
+}
+
+.controls {
+	margin-bottom: 10px;
+}
+
+.controls-text {
+	margin-top: 10px;
+
+	font-family: sans-serif;
+}
+
+.viewport {
+	background: #34a6fb;
+	max-width: 600px;
+	max-height: 450px;
+
+	position: relative;
+	overflow: hidden;
+}
+
+.world {
+	position: relative;
+}
+
+.static-world-layer {
+	width: 100%;
+	height: 100%;
+
+	display: grid;
+}
+
+.actor-world-layer {
+	position: absolute;
+	inset: 0;
+}
+
+/* Static game tiles */
+.tile {
+	width: 20px;
+	height: 20px;
+}
+
+.empty {
+}
+
+.wall {
+	background: #a7a7a7;
+}
+
+.static-lava {
+	background: #ff6464;
+}
+
+/* Actor game elements */
+.actor {
+}
+
+.player {
+	background: #404040;
+}
+
+.coin {
+	background: #f1e559;
+}
+
+.horizontal-lava,
+.vertical-lava,
+.dripping-lava {
+	background: #ff6464;
+}
+
+/* End Game Popup Window */
+.overlay {
+	position: absolute;
+	inset: 0;
+
+	display: grid;
+	place-items: center;
+}
+
+.end-game-popup {
+	width: 250px;
+	height: 150px;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	border-radius: 10px;
+	box-shadow: 0 0 70px 16px rgb(66, 66, 66);
+
+	font-family: sans-serif;
+}
+
+.lost {
+	background: rgb(225, 0, 0);
+
+	color: #f7f7f7;
+}
+
+.won {
+	background: rgb(0, 225, 0);
+
+	color: #1b1b1b;
+}

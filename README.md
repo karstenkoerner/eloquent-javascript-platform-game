@@ -24,7 +24,7 @@ Project planning and technical documentation are available in the docs/ director
 
 ### Prerequisites
 
-- Node.js and npm installed (npm comes with Node by default).
+- Node.js and npm
 - Git
 
 ### Installation
@@ -64,6 +64,8 @@ http://localhost:8080/tests/
 
 The test suite runs automatically when its page loads. Click Run Tests to execute the tests again.
 
+NOTE: The custom test suite dashboard only runs node-based tests, not the Playwright browser tests.
+
 Below is a screenshot of what the dashboard should look like on your screen:
 
 <img src="./docs/assets/test_dashboard_screenshot.png" 
@@ -72,9 +74,16 @@ Below is a screenshot of what the dashboard should look like on your screen:
 
 You can also run the tests in the terminal using the following command:
 
+(The npm test command runs ALL tests, including Playwright tests).
 
 ```bash
 npm test
+```
+
+Or you can run node-based or browser-based tests only, with the commands below, respectively:
+```bash
+npm run test:node
+npm run test:browser
 ```
 
 

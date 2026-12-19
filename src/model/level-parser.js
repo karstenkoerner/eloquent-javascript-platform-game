@@ -1,4 +1,9 @@
-// Normalize CRLF to LF, remove whitespace, and reject empty plans
+/**
+ * Normalize CRLF to LF, remove whitespace, and reject empty plans
+ * @param {string} plan - The level plan string, containing rows separated by newlines
+ * @param {string} levelName - A string used to identify which level the plan belongs to
+ * @returns {string}
+ */
 function normalizeLevel(plan, levelName) {
 	const result = plan.replace(/\r\n/g, '\n').split('\n');
 
@@ -17,7 +22,11 @@ function normalizeLevel(plan, levelName) {
 	return result.map((row) => row.trimStart());
 }
 
-//Validate the plan's structure and symbols
+/**
+ * Validate the plan's structure and symbols
+ * @param {string} normalizedLevel - A normalized level plan string, produced by normalizeLevel()
+ * @param {string} levelName - A string used to identify which level the plan belongs to
+ */
 function validateLevelRows(normalizedLevel, levelName) {
 	const width = normalizedLevel[0].length;
 
@@ -42,7 +51,11 @@ function validateLevelRows(normalizedLevel, levelName) {
 	}
 }
 
-// Build the representation: width, height, rows, actors
+/**
+ * Build the representation: width, height, rows, actors
+ * @param {string} normalizedLevel - A normalized level plan string, produced by normalizeLevel()
+ * @returns {object}
+ */
 function buildRepresentation(normalizedLevel) {
 	const width = normalizedLevel[0].length;
 	const height = normalizedLevel.length;
@@ -138,7 +151,11 @@ function buildRepresentation(normalizedLevel) {
 	};
 }
 
-// Validate actor counts, positions, and overlaps/bounds
+/**
+ * Validate actor counts, positions, and overlaps/bounds
+ * @param {object} representation - The level object produced by buildRepresentation()
+ * @param {string} levelName - A string used to identify which level the plan belongs to
+ */
 function validateActors(representation, levelName) {
 	const actorCounts = {
 		player: 0,
@@ -210,7 +227,13 @@ function validateActors(representation, levelName) {
 	}
 }
 
-// Main function to parse the level plan
+/**
+ * Parse the level plan into a fully validated representation object
+ * { width, height, rows, actors }
+ * @param {string} plan - The level plan string, containing rows separated by newlines
+ * @param {string} levelName - A string used to identify which level the plan belongs to
+ * @returns {object}
+ */
 export default function parseLevel(plan, levelName) {
 	const rows = normalizeLevel(plan, levelName);
 
