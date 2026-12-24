@@ -1,5 +1,5 @@
-import parseLevel from '../../src/model/level-parser.js';
-import State from '../../src/model/state.js';
+import parseLevel from '../../../src/model/level-parser.js';
+import State from '../../../src/model/state.js';
 import { assertDeepEqual } from '../assertions.js';
 import { integrationTests } from '../fixtures/level-state.fixtures.js';
 

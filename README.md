@@ -24,7 +24,7 @@ Project planning and technical documentation are available in the docs/ director
 
 ### Prerequisites
 
-- Node.js and npm installed (npm comes with Node by default).
+- Node.js and npm
 - Git
 
 ### Installation
@@ -58,11 +58,18 @@ To stop the development server, press Ctrl+C in the terminal.
 
 ## Code Quality / Testing
 
+For browser tests to work, you will need to install headless Chromium via Playwright:
+```bash
+npx playwright install chromium --with-deps
+```
+
 To run the custom test suite dashboard, start the development server and then open the following URL in your browser:
 
 http://localhost:8080/tests/
 
 The test suite runs automatically when its page loads. Click Run Tests to execute the tests again.
+
+NOTE: The custom test suite dashboard only runs node-based tests, not the Playwright browser tests.
 
 Below is a screenshot of what the dashboard should look like on your screen:
 
@@ -72,9 +79,16 @@ Below is a screenshot of what the dashboard should look like on your screen:
 
 You can also run the tests in the terminal using the following command:
 
+(The npm test command runs ALL tests, including Playwright tests).
 
 ```bash
 npm test
+```
+
+Or you can run node-based or browser-based tests only, with the commands below, respectively:
+```bash
+npm run test:node
+npm run test:browser
 ```
 
 

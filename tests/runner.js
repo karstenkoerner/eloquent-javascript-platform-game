@@ -1,6 +1,6 @@
-import { tests as parserTests } from './unit/level-parser.test.js';
-import { tests as stateTests } from './unit/state.test.js';
-import { tests as levelStateTests } from './integration/level-state.test.js';
+import { tests as parserTests } from './node/unit/level-parser.test.js';
+import { tests as stateTests } from './node/unit/state.test.js';
+import { tests as levelStateTests } from './node/integration/level-state.test.js';
 
 // When adding new test suites, simply import them and add them to the suites object below
 const suites = {
