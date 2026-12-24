@@ -2,6 +2,11 @@
 	outline: none;
 }
 
+#game:focus-visible .viewport {
+	outline: 3px solid #1b1b1b;
+	outline-offset: 3px;
+}
+
 /* Game Info Container */
 .gameInfo {
 	max-width: 600px;
