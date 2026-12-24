@@ -54,6 +54,11 @@ Once the server is running, open the following URL in your browser:
 
 http://localhost:8080
 
+Below is a screenshot of what the page should look like in your browser:
+<img src="./docs/assets/game_screenshot.png" 
+    alt="Game Page" 
+    width="600" />
+
 To stop the development server, press Ctrl+C in the terminal.
 
 ## Code Quality / Testing
@@ -71,7 +76,7 @@ The test suite runs automatically when its page loads. Click Run Tests to execut
 
 NOTE: The custom test suite dashboard only runs node-based tests, not the Playwright browser tests.
 
-Below is a screenshot of what the dashboard should look like on your screen:
+Below is a screenshot of what the dashboard should look like in your browser:
 
 <img src="./docs/assets/test_dashboard_screenshot.png" 
     alt="Test Suite Dashboard" 
