@@ -4,7 +4,7 @@
  */
 export default class Display {
 	/**
-	 * Creates and mounts the game viewport.
+	 * Creates and mounts the game viewport and the info container.
 	 * @param {HTMLElement} container - The DOM node which the viewport should be appended to
 	 */
 	constructor(container) {
@@ -12,6 +12,10 @@ export default class Display {
 		this.viewport = document.createElement('div');
 		this.viewport.className = 'viewport';
 		this.tileSize = 20;
+
+		container.id = 'game';
+		container.setAttribute('aria-label', 'Platform Game');
+		container.tabIndex = 0;
 
 		// Create game info container
 		this.gameInfo = document.createElement('div');
@@ -144,47 +148,44 @@ export default class Display {
 		}
 
 		// Render or reset the end-game popup when the game status changes
-		if (status !== this.previousStatus) {
-			if (status === 'playing') {
-				this.viewport.style.background = '#34a6fb';
-
-				this.overlay?.remove();
-			}
-
-			if (status === 'won') {
-				this.viewport.style.background = '#26ff005a';
-
-				this.overlay = document.createElement('div');
-				this.overlay.className = 'overlay';
-
-				this.viewport.appendChild(this.overlay);
-
-				this.endGamePopup = document.createElement('div');
-				this.endGamePopup.className = 'end-game-popup won';
-				this.endGamePopup.style.position = 'absolute';
-				this.endGamePopup.textContent = 'You won!';
-
-				this.overlay.appendChild(this.endGamePopup);
-			}
-
-			if (status === 'lost') {
-				this.viewport.style.background = '#ff000053';
-
-				this.overlay = document.createElement('div');
-				this.overlay.className = 'overlay';
-
-				this.viewport.appendChild(this.overlay);
-
-				this.endGamePopup = document.createElement('div');
-				this.endGamePopup.className = 'end-game-popup lost';
-				this.endGamePopup.style.position = 'absolute';
-				this.endGamePopup.textContent = 'You lost!';
-
-				this.overlay.appendChild(this.endGamePopup);
-			}
+		if (status === 'playing') {
+			this.viewport.style.background = '#34a6fb';
+			this.overlay?.remove();
 		}
 
-		this.previousStatus = status;
+		if (status === 'won') {
+			this.viewport.style.background = '#26ff005a';
+			this.overlay?.remove();
+
+			this.overlay = document.createElement('div');
+			this.overlay.className = 'overlay';
+
+			this.viewport.appendChild(this.overlay);
+
+			this.endGamePopup = document.createElement('div');
+			this.endGamePopup.className = 'end-game-popup won';
+			this.endGamePopup.style.position = 'absolute';
+			this.endGamePopup.textContent = 'You won!';
+
+			this.overlay.appendChild(this.endGamePopup);
+		}
+
+		if (status === 'lost') {
+			this.viewport.style.background = '#ff000053';
+			this.overlay?.remove();
+
+			this.overlay = document.createElement('div');
+			this.overlay.className = 'overlay';
+
+			this.viewport.appendChild(this.overlay);
+
+			this.endGamePopup = document.createElement('div');
+			this.endGamePopup.className = 'end-game-popup lost';
+			this.endGamePopup.style.position = 'absolute';
+			this.endGamePopup.textContent = 'You lost!';
+
+			this.overlay.appendChild(this.endGamePopup);
+		}
 	}
 
 	// Clear the viewport

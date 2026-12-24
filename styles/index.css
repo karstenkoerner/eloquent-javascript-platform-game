@@ -1,3 +1,7 @@
+#game:focus-visible {
+	outline: none;
+}
+
 /* Game Info Container */
 .gameInfo {
 	max-width: 600px;
@@ -17,6 +21,8 @@
 
 	font-family: sans-serif;
 }
+
+/* Viewport contents */
 
 .viewport {
 	background: #34a6fb;

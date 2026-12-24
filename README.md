@@ -58,6 +58,11 @@ To stop the development server, press Ctrl+C in the terminal.
 
 ## Code Quality / Testing
 
+For browser tests to work, you will need to install headless Chromium via Playwright:
+```bash
+npx playwright install chromium --with-deps
+```
+
 To run the custom test suite dashboard, start the development server and then open the following URL in your browser:
 
 http://localhost:8080/tests/

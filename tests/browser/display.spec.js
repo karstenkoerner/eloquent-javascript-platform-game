@@ -86,7 +86,7 @@ test('updates actors without duplicating them or the terrain', async ({ page }) 
 	await expect(page.locator('.tile')).toHaveCount(24);
 	await expect(page.locator('.actor.coin')).toHaveCount(1);
 
-	await page.evaluate(() => window.displayFixture.renderNextSnapshot());
+	await page.evaluate(() => window.displayFixture.renderCoinCollectSnapshot());
 
 	await expect(page.locator('.actor.player')).toHaveCSS('left', '40px');
 	await expect(page.locator('.actor.player')).toHaveCount(1);
@@ -103,6 +103,362 @@ test('game region is focusable, labelled, and accompanied by instructions', asyn
 	const controlsText = page.locator('.controls-text');
 
 	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
 	await expect(levelName).toHaveCount(1);
 	await expect(controlsText).toHaveCount(3);
+});
+
+test('game status and clearing renders correctly', async ({ page }) => {
+	await page.goto('/tests/browser/fixtures/display.html');
+
+	// Playing status
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshot());
+
+	const gameInfo = page.locator('.game-info');
+	const levelName = page.locator('.level-name');
+	const controlsText1 = page.locator('.controls-text').nth(0);
+	const controlsText2 = page.locator('.controls-text').nth(1);
+	const controlsText3 = page.locator('.controls-text').nth(2);
+	const world = page.locator('.world');
+	const gameContainer = page.locator('#game');
+	const endGamePopup = page.locator('.end-game-popup');
+
+	await gameContainer.focus();
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.clear());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(0);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	// Lost status
+	await page.evaluate(() => window.displayFixture.renderLostSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('lost');
+	await expect(endGamePopup).toContainText('You lost!');
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.clear());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(0);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderLostSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('lost');
+	await expect(endGamePopup).toContainText('You lost!');
+	await expect(gameContainer).toBeFocused();
+
+	// Won status
+	await page.evaluate(() => window.displayFixture.renderWonSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('won');
+	await expect(endGamePopup).toContainText('You won!');
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.clear());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(0);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderWonSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('won');
+	await expect(endGamePopup).toContainText('You won!');
+	await expect(gameContainer).toBeFocused();
+
+	// Return to playing status
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.clear());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(0);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshot());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	// Render a playing snapshot without re-initializing the world
+	// (the previous window.displayFixture methods all call display.initializeWorld() before calling display.render())
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderPlayingSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(0);
+	await expect(gameContainer).toBeFocused();
+
+	// Render a won snapshot without re-initializing the world
+	await page.evaluate(() => window.displayFixture.renderWonSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('won');
+	await expect(endGamePopup).toContainText('You won!');
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderWonSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('won');
+	await expect(endGamePopup).toContainText('You won!');
+	await expect(gameContainer).toBeFocused();
+
+	// Render a lost snapshot without re-initializing the world
+	await page.evaluate(() => window.displayFixture.renderLostSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('lost');
+	await expect(endGamePopup).toContainText('You lost!');
+	await expect(gameContainer).toBeFocused();
+
+	await page.evaluate(() => window.displayFixture.renderLostSnapshotWithoutReInitializing());
+
+	await expect(gameInfo).toHaveCount(1);
+	await expect(levelName).toHaveCount(1);
+	await expect(levelName).toContainText('Current Level: Test Level');
+	await expect(controlsText1).toHaveCount(1);
+	await expect(controlsText1).toContainText('Left Arrow/Right Arrow: Move');
+	await expect(controlsText2).toHaveCount(1);
+	await expect(controlsText2).toContainText('Up Arrow: Jump');
+	await expect(controlsText3).toHaveCount(1);
+	await expect(controlsText3).toContainText('Click-focus the game to use the controls');
+	await expect(world).toHaveCount(1);
+	await expect(gameContainer).toHaveCount(1);
+	await expect(gameContainer).toHaveAttribute('tabindex', '0');
+	await expect(gameContainer).toHaveAttribute('aria-label', 'Platform Game');
+	await expect(endGamePopup).toHaveCount(1);
+	await expect(endGamePopup).toContainClass('lost');
+	await expect(endGamePopup).toContainText('You lost!');
+	await expect(gameContainer).toBeFocused();
 });
