@@ -55,6 +55,7 @@ Once the server is running, open the following URL in your browser:
 http://localhost:8080
 
 Below is a screenshot of what the page should look like in your browser:
+
 <img src="./docs/assets/game_screenshot.png" 
     alt="Game Page" 
     width="600" />
