@@ -1,5 +1,5 @@
 /**
- * The main game loop.
+ * The main game loop class.
  */
 export default class GameLoop {
 	/**
@@ -14,14 +14,47 @@ export default class GameLoop {
 		this.frameId = null;
 		this.previousTime = null;
 		this.accumulator = 0;
+		this.destroyed = false;
 	}
 
+	/**
+	 * The callback method called by requestAnimationFrame()
+	 * @param {number} timestamp - The timestamp in milliseconds
+	 */
 	frame = (timestamp) => {
-		// Stuff here
+		if (!this.running) return;
+		this.frameId = null;
+
+		if (this.previousTime === null) {
+			this.previousTime = timestamp;
+		}
+
+		const elapsed = Math.min((timestamp - this.previousTime) / 1000, 0.1);
+
+		this.previousTime = timestamp;
+		this.accumulator += elapsed;
+
+		const step = 1 / 120;
+		let updates = 0;
+
+		while (this.running && this.accumulator >= step && updates < 12) {
+			this.accumulator -= step;
+			updates++;
+			this.update(step);
+		}
+
+		this.render();
+
+		if (this.running) {
+			this.frameId = requestAnimationFrame(this.frame);
+		}
 	};
 
+	/**
+	 * Starts the game loop
+	 */
 	start() {
-		if (this.running) return;
+		if (this.destroyed || this.running) return;
 
 		this.running = true;
 		this.previousTime = null;
@@ -30,7 +63,26 @@ export default class GameLoop {
 		this.frameId = requestAnimationFrame(this.frame);
 	}
 
-	stop() {}
+	/**
+	 * Stops the game loop
+	 */
+	stop() {
+		this.running = false;
 
-	destroy() {}
+		if (this.frameId !== null) {
+			cancelAnimationFrame(this.frameId);
+
+			this.frameId = null;
+		}
+	}
+
+	/**
+	 * Resets the game loop
+	 */
+	destroy() {
+		if (this.destroyed) return;
+
+		this.stop();
+		this.destroyed = true;
+	}
 }
