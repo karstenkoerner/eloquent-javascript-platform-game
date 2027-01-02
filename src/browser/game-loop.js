@@ -27,14 +27,17 @@ export default class GameLoop {
 		this.frameId = null;
 
 		try {
-			if (this.previousTime === null) {
-				this.previousTime = timestamp;
+			if (Number.isFinite(timestamp)) {
+				if (this.previousTime === null) {
+					this.previousTime = timestamp;
+				}
+
+				if (timestamp >= this.previousTime) {
+					const elapsed = Math.min((timestamp - this.previousTime) / 1000, 0.1);
+					this.previousTime = timestamp;
+					this.accumulator += elapsed;
+				}
 			}
-
-			const elapsed = Math.min((timestamp - this.previousTime) / 1000, 0.1);
-
-			this.previousTime = timestamp;
-			this.accumulator += elapsed;
 
 			const step = 1 / 120;
 			let updates = 0;
