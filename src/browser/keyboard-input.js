@@ -16,16 +16,22 @@ export default class KeyboardInput {
 		this.handleKeyUp = (event) => {
 			if (event.key === 'ArrowLeft') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.left = false;
 			}
 
 			if (event.key === 'ArrowRight') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.right = false;
 			}
 
 			if (event.key === 'ArrowUp') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.jump = false;
 			}
 		};
@@ -33,30 +39,39 @@ export default class KeyboardInput {
 		this.handleKeyDown = (event) => {
 			if (event.key === 'ArrowLeft') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.left = true;
 			}
 
 			if (event.key === 'ArrowRight') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.right = true;
 			}
 
 			if (event.key === 'ArrowUp') {
 				event.preventDefault();
+				if (event.repeat) return;
+
 				this.jump = true;
 			}
 		};
 
-		this.handleBlur = () => {
-			this.left = false;
-			this.right = false;
-			this.jump = false;
-		};
-
 		this.container.addEventListener('keyup', this.handleKeyUp);
 		this.container.addEventListener('keydown', this.handleKeyDown);
-		this.container.addEventListener('blur', this.handleBlur);
-		window.addEventListener('blur', this.handleBlur);
+		this.container.addEventListener('blur', this.reset);
+		window.addEventListener('blur', this.reset);
+	}
+
+	/**
+	 * Clears input state
+	 */
+	reset() {
+		this.left = false;
+		this.right = false;
+		this.jump = false;
 	}
 
 	/**
@@ -65,9 +80,9 @@ export default class KeyboardInput {
 	destroy() {
 		this.container.removeEventListener('keyup', this.handleKeyUp);
 		this.container.removeEventListener('keydown', this.handleKeyDown);
-		this.container.removeEventListener('blur', this.handleBlur);
-		window.removeEventListener('blur', this.handleBlur);
+		this.container.removeEventListener('blur', this.reset);
+		window.removeEventListener('blur', this.reset);
 
-		this.handleBlur();
+		this.reset();
 	}
 }

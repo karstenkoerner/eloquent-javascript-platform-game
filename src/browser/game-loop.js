@@ -6,9 +6,10 @@ export default class GameLoop {
 	 * @param {function(number): void} update - Advances the simulation by the supplied number of seconds.
 	 * @param {function(): void} render - Renders the current game state.
 	 */
-	constructor(update, render) {
+	constructor(update, render, onError) {
 		this.update = update;
 		this.render = render;
+		this.onError = onError;
 
 		this.running = false;
 		this.frameId = null;
@@ -18,35 +19,40 @@ export default class GameLoop {
 	}
 
 	/**
-	 * The callback method called by requestAnimationFrame()
+	 * The callback method called by requestAnimationFrame().
 	 * @param {number} timestamp - The timestamp in milliseconds
 	 */
 	frame = (timestamp) => {
 		if (!this.running) return;
 		this.frameId = null;
 
-		if (this.previousTime === null) {
+		try {
+			if (this.previousTime === null) {
+				this.previousTime = timestamp;
+			}
+
+			const elapsed = Math.min((timestamp - this.previousTime) / 1000, 0.1);
+
 			this.previousTime = timestamp;
-		}
+			this.accumulator += elapsed;
 
-		const elapsed = Math.min((timestamp - this.previousTime) / 1000, 0.1);
+			const step = 1 / 120;
+			let updates = 0;
 
-		this.previousTime = timestamp;
-		this.accumulator += elapsed;
+			while (this.running && this.accumulator >= step && updates < 12) {
+				this.accumulator -= step;
+				updates++;
+				this.update(step);
+			}
 
-		const step = 1 / 120;
-		let updates = 0;
+			this.render();
 
-		while (this.running && this.accumulator >= step && updates < 12) {
-			this.accumulator -= step;
-			updates++;
-			this.update(step);
-		}
-
-		this.render();
-
-		if (this.running) {
-			this.frameId = requestAnimationFrame(this.frame);
+			if (this.running) {
+				this.frameId = requestAnimationFrame(this.frame);
+			}
+		} catch (err) {
+			this.stop();
+			this.onError(err);
 		}
 	};
 
